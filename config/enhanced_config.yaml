@@ -1,0 +1,83 @@
+# Enhanced Trading Bot Configuration
+
+general:
+  check_interval_seconds: 60  # How often to check for signals
+  log_level: INFO
+  backtest_mode: false
+
+exchange:
+  api_key: "YOUR_API_KEY"
+  api_secret: "YOUR_API_SECRET"
+  testnet: true  # Use testnet for testing
+
+market_data:
+  symbols:
+    - "BTCUSDT"
+    - "ETHUSDT"
+    - "SOLUSDT"
+    - "BNBUSDT"
+    - "ADAUSDT"
+  timeframes:
+    - "1m"
+    - "15m"
+    - "1h"
+    - "4h"
+  max_candles: 500
+  use_cache: true
+  cache_duration_seconds: 300  # 5 minutes
+
+trading:
+  signal_validation:
+    min_confidence_score: 80
+    validation_timeframes: ["1m", "15m", "1h"]
+    rsi_thresholds:
+      oversold: 30
+      overbought: 70
+    volume_factor: 1.5  # Minimum volume increase compared to average
+
+  execution:
+    # Position sizing
+    position_size_pct: 2.0  # Percentage of account balance per trade
+    use_atr_for_risk: true
+    
+    # Order execution
+    use_limit_orders: true
+    limit_order_offset: 0.05  # 0.05% below/above market price
+    max_wait_seconds: 30  # Max wait time for limit orders
+    
+    # Partial position sizing
+    partial_entry: true
+    initial_entry_pct: 50  # 50% of position initially
+    
+    # Stop-loss and take-profit
+    stop_loss_atr_multiple: 1.5
+    take_profit_atr_multiple: 3.0
+    use_trailing_stop: true
+    trailing_stop_activation_pct: 1.0  # 1% profit to activate
+    trailing_stop_distance_pct: 0.5  # 0.5% trailing distance
+
+  management:
+    trade_check_interval: 5  # seconds
+    max_active_trades: 5
+    min_profit_to_close: 5.0  # 5% profit
+    max_trade_duration: 86400  # 24 hours in seconds
+    state_file: "trade_manager_state.json"
+
+# API Server Configuration
+api:
+  host: "0.0.0.0"
+  port: 5000
+  cors_origins: ["*"]
+
+# Notification settings
+notifications:
+  enabled: true
+  telegram:
+    enabled: true
+    bot_token: "YOUR_TELEGRAM_BOT_TOKEN"
+    chat_id: "YOUR_TELEGRAM_CHAT_ID"
+  events:
+    trade_opened: true
+    trade_closed: true
+    high_profit: true
+    stop_loss: true
